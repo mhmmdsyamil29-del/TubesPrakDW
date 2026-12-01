@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PadelHub Indonesia — Komunitas & Booking Lapangan Padel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-court-500 selection:text-white min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. LANDING PAGE / ONBOARDING VIEW                                     -->
+    <!-- ===================================================================== -->
+    <section id="view-landing" class="min-h-screen court-pattern text-white flex flex-col justify-between relative overflow-hidden">
+        <!-- Decorative glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-court-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Header -->
+        <header class="max-w-6xl mx-auto w-full px-6 py-6 flex items-center justify-between relative z-10">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-court-500 flex items-center justify-center shadow-lg shadow-court-500/30">
+                    <svg class="w-6 h-6 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8"/>
+                        <path d="M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-xl tracking-tight text-white">PadelHub</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-limepadel block -mt-1">Indonesia</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button data-demo onclick="quickDemoLogin()" class="hidden sm:block text-sm font-medium text-slate-300 hover:text-white bg-white/10 hover:bg-white/15 px-4 py-2 rounded-full transition backdrop-blur-sm border border-white/10">
+                    Masuk Cepat (Demo)
+                </button>
+                <button id="landing-login-btn" onclick="navigateTo('login')" class="text-sm font-bold text-navy-950 bg-court-400 hover:bg-court-500 px-5 py-2 rounded-full transition">
+                    Masuk
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Content -->
+        <main class="max-w-6xl mx-auto w-full px-6 py-8 md:py-12 grid lg:grid-cols-12 gap-10 items-center relative z-10">
+            <div class="lg:col-span-7 space-y-6 fade-in">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-court-500/15 border border-court-500/30 text-court-400 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-limepadel animate-pulse"></span>
+                    <span data-content="heroBadge">Platform Komunitas & Booking Padel #1 di Jakarta & BSD</span>
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                    <span data-content="heroTitleStart"></span> <span data-content="heroTitleHighlight" class="text-transparent bg-clip-text bg-gradient-to-r from-court-400 to-limepadel"></span> <span data-content="heroTitleEnd"></span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                    <span data-content="heroDescription"></span>
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                    <button onclick="navigateTo('register')" class="px-7 py-4 rounded-2xl bg-court-500 hover:bg-court-400 text-navy-950 font-bold text-base shadow-xl shadow-court-500/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <span>Daftar & Mulai Main</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <button data-demo onclick="quickDemoLogin()" class="px-7 py-4 rounded-2xl bg-navy-800/80 hover:bg-navy-700 text-white font-semibold text-base border border-white/15 transition flex items-center justify-center gap-2">
+                        <i data-lucide="zap" class="w-5 h-5 text-limepadel"></i>
+                        <span>Simulasi Instan (Tanpa Isi Form)</span>
+                    </button>
+                </div>
+
+                <!-- Mini Stats -->
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                    <div>
+                        <p class="font-display text-2xl font-extrabold text-white" data-content="stat1Value">12+</p>
+                        <p class="text-xs text-slate-400" data-content="stat1Label">Klub & Arena Padel</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl font-extrabold text-court-400" data-content="stat2Value">3.400+</p>
+                        <p class="text-xs text-slate-400" data-content="stat2Label">Pemain Aktif</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl font-extrabold text-limepadel" data-content="stat3Value">45+</p>
+                        <p class="text-xs text-slate-400" data-content="stat3Label">Open Match / Hari</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Preview Card on Landing -->
+            <div id="landing-preview" class="lg:col-span-5 fade-in">
+                <div class="bg-navy-800/70 backdrop-blur-md border border-white/15 rounded-3xl p-6 shadow-2xl space-y-5">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-limepadel/20 text-limepadel flex items-center justify-center font-bold">
+                                PH
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Open Match Terbaru</p>
+                                <p id="preview-venue" class="text-xs text-slate-400"></p>
+                            </div>
+                        </div>
+                        <span id="preview-slots" class="px-2.5 py-1 rounded-full text-xs font-bold bg-court-500/20 text-court-400"></span>
+                    </div>
+
+                    <div id="preview-players" class="grid grid-cols-2 gap-3"></div>
+
+                    <div class="bg-navy-950/60 rounded-2xl p-4 flex items-center justify-between text-xs">
+                        <div>
+                            <p class="text-slate-400">Patungan Lapangan</p>
+                            <p class="text-base font-bold text-white mt-0.5"><span id="preview-fee"></span> <span class="text-slate-400 font-normal text-xs">/ orang</span></p>
+                        </div>
+                        <span id="preview-time" class="px-3 py-1.5 rounded-xl bg-white/10 text-slate-200 font-medium"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="max-w-6xl mx-auto w-full px-6 py-5 border-t border-white/10 text-xs text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-2 relative z-10">
+            <p data-content="footerText">© 2026 PadelHub Indonesia — Prototipe Simulasi Komunitas & Reservasi Lapangan.</p>
+            <div class="flex items-center gap-4">
+                <span data-content="footerCities"></span>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN LOGIN (USER & ADMIN)                                          -->
+    <!-- ===================================================================== -->
+    <section id="view-login" class="hidden min-h-screen court-pattern py-8 px-4 flex items-center justify-center">
+        <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden fade-in">
+            <div class="bg-navy-900 text-white px-6 sm:px-8 py-6">
+                <button onclick="navigateTo('landing')" class="text-xs text-slate-400 hover:text-white flex items-center gap-1 mb-3 transition">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Kembali ke Beranda
+                </button>
+                <h2 class="font-display text-2xl font-bold">Masuk ke PadelHub</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Untuk pemain dan admin.</p>
+            </div>
+
+            <form id="login-form" onsubmit="handleLoginSubmit(event)" class="p-6 sm:p-8 space-y-4">
+                <p id="login-error" role="alert" class="hidden px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></p>
+                <div>
+                    <label for="login-id" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email / No. WhatsApp</label>
+                    <input type="text" id="login-id" required autocomplete="username" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-court-500 focus:ring-2 focus:ring-court-500/20 outline-none text-sm transition">
+                </div>
+                <div>
+                    <div class="flex items-center justify-between">
+                        <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+                        <button type="button" onclick="togglePassword('login-password', this)" class="text-xs font-semibold text-court-600 mb-1.5">Lihat</button>
+                    </div>
+                    <input type="password" id="login-password" required autocomplete="current-password" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-court-500 focus:ring-2 focus:ring-court-500/20 outline-none text-sm transition">
+                </div>
+                <button type="submit" id="login-submit" class="w-full py-3.5 rounded-xl bg-court-500 hover:bg-court-600 disabled:opacity-60 text-white font-bold text-sm shadow-lg transition">
+                    Masuk
+                </button>
+                <p class="text-center text-xs text-slate-500">
+                    Belum punya akun?
+                    <button type="button" onclick="navigateTo('register')" class="font-bold text-court-600 underline">Daftar sebagai pemain</button>
+                </p>
+                <!-- Khusus demo: hapus blok ini sebelum dipakai di luar demo -->
+                <div data-demo class="pt-4 border-t border-slate-100">
+                    <p class="text-[11px] font-bold uppercase text-slate-400 mb-2 text-center">Isi akun demo</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="fillDemoAccount('user')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold transition">User Demo</button>
+                        <button type="button" onclick="fillDemoAccount('admin')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold transition">Admin Demo</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. REGISTRASI & PROFIL PEMAIN VIEW                                    -->
+    <!-- ===================================================================== -->
+    <section id="view-register" class="hidden min-h-screen bg-slate-100 py-8 px-4 sm:px-6 flex items-center justify-center">
+        <div class="max-w-2xl w-full bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden fade-in">
+            <!-- Top Banner -->
+            <div class="bg-navy-900 text-white px-6 sm:px-8 py-6 flex items-center justify-between">
+                <div>
+                    <button onclick="leaveRegisterForm()" class="text-xs text-slate-400 hover:text-white flex items-center gap-1 mb-2 transition">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> <span id="reg-back-label">Kembali ke Beranda</span>
+                    </button>
+                    <h2 id="reg-title" class="font-display text-2xl font-bold">Buat Akun Pemain Padel</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Lengkapi data dirimu untuk mencocokkan level lawan & booking lapangan.</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-court-500/20 border border-court-500/40 flex items-center justify-center text-court-400">
+                    <i data-lucide="user-plus" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="p-6 sm:p-8 space-y-6">
+                <!-- Basic Info -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Lengkap *</label>
+                        <input type="text" id="reg-name" required placeholder="Contoh: Dimas Anggara" 
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-court-500 focus:ring-2 focus:ring-court-500/20 outline-none text-sm transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email / No. WhatsApp *</label>
+                        <input type="text" id="reg-contact" required placeholder="0812-3456-7890" 
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-court-500 focus:ring-2 focus:ring-court-500/20 outline-none text-sm transition">
+                    </div>
+                </div>
+
+                <!-- Password (hanya saat daftar) -->
+                <div id="reg-password-group" class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="reg-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password *</label>
+                        <input type="password" id="reg-password" autocomplete="new-password" placeholder="Min. 8 karakter, huruf & angka" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-court-500 focus:ring-2 focus:ring-court-500/20 outline-none text-sm transition">
+                    </div>
+                    <div>
+                        <label for="reg-password-confirm" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Ulangi Password *</label>
+                        <input type="password" id="reg-password-confirm" autocomplete="new-password" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-court-500 focus:ring-2 focus:ring-court-500/20 outline-none text-sm transition">
+                    </div>
+                </div>
+
+                <!-- Skill Level Selection -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Level Permainan Padel *</label>
+                    <div class="grid sm:grid-cols-3 gap-3" id="level-selector">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="skillLevel" value="Beginner" class="peer sr-only" checked>
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-court-500 peer-checked:bg-court-50/60 hover:border-slate-300 transition h-full">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-sm text-navy-900">Beginner</span>
+                                    <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">1.0 - 2.5</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">Baru mulai bermain, belajar kontrol bola & pantulan kaca.</p>
+                            </div>
+                        </label>
+                        
+                        <label class="cursor-pointer">
+                            <input type="radio" name="skillLevel" value="Intermediate" class="peer sr-only">
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-court-500 peer-checked:bg-court-50/60 hover:border-slate-300 transition h-full">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-sm text-navy-900">Intermediate</span>
+                                    <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-semibold">3.0 - 4.0</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">Rally konsisten, paham posisi net, bandeja & lob.</p>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="skillLevel" value="Advanced / Pro" class="peer sr-only">
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-court-500 peer-checked:bg-court-50/60 hover:border-slate-300 transition h-full">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-sm text-navy-900">Advanced / Pro</span>
+                                    <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold">4.5+</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">Pemain kompetitif, smash vibora & strategi turnamen.</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Hand & Court Position Preferences -->
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Preferensi Tangan</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="handPref" value="Tangan Kanan" class="peer sr-only" checked>
+                                <div class="py-3 px-4 rounded-xl border-2 border-slate-200 peer-checked:border-navy-900 peer-checked:bg-navy-900 peer-checked:text-white text-center text-sm font-semibold transition">
+                                    ✋ Kanan (Right)
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="handPref" value="Tangan Kiri (Kidal)" class="peer sr-only">
+                                <div class="py-3 px-4 rounded-xl border-2 border-slate-200 peer-checked:border-navy-900 peer-checked:bg-navy-900 peer-checked:text-white text-center text-sm font-semibold transition">
+                                    🤚 Kiri (Lefty)
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Posisi Favorit di Lapangan</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="courtSide" value="Left Side (Revés)" class="peer sr-only" checked>
+                                <div class="py-3 px-3 rounded-xl border-2 border-slate-200 peer-checked:border-court-600 peer-checked:bg-court-600 peer-checked:text-white text-center text-sm font-semibold transition">
+                                    Left Side (Revés)
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="courtSide" value="Right Side (Drive)" class="peer sr-only">
+                                <div class="py-3 px-3 rounded-xl border-2 border-slate-200 peer-checked:border-court-600 peer-checked:bg-court-600 peer-checked:text-white text-center text-sm font-semibold transition">
+                                    Right Side (Drive)
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="register-error" role="alert" class="hidden px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></p>
+
+                <!-- Actions -->
+                <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button type="button" id="reg-fill-sample" onclick="fillSampleProfile()" class="text-xs font-semibold text-court-600 hover:text-court-700 underline">
+                        Isi Otomatis Data Contoh
+                    </button>
+                    <button type="submit" id="reg-submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-court-500 hover:bg-court-600 text-white font-bold text-sm shadow-lg shadow-court-500/25 transition flex items-center justify-center gap-2">
+                        <span id="reg-submit-label">Daftar & Masuk Dashboard</span>
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p id="reg-login-link" class="text-center text-xs text-slate-500">
+                    Sudah punya akun?
+                    <button type="button" onclick="navigateTo('login')" class="font-bold text-court-600 underline">Masuk di sini</button>
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. DASHBOARD UTAMA & EKSPLORASI VIEW                                  -->
+    <!-- ===================================================================== -->
+    <section id="view-dashboard" class="hidden min-h-screen flex flex-col bg-slate-50">
+        <!-- Top Navigation Bar -->
+        <nav class="bg-navy-900 text-white sticky top-0 z-30 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+                <!-- Brand -->
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('booking')">
+                    <div class="w-9 h-9 rounded-xl bg-court-500 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8"/>
+                            <path d="M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-extrabold text-lg tracking-tight">PadelHub <span class="text-court-400">ID</span></span>
+                </div>
+
+                <!-- Desktop Tabs -->
+                <div class="hidden md:flex items-center gap-1 bg-navy-800/80 p-1 rounded-xl border border-white/10">
+                    <button onclick="switchTab('booking')" id="tab-btn-booking" class="nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-court-500 text-navy-950">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>Booking Lapangan</span>
+                    </button>
+                    <button onclick="switchTab('openmatch')" id="tab-btn-openmatch" class="nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:text-white">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span>Join Open Match</span>
+                        <span id="open-match-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-limepadel text-navy-950 font-extrabold">4</span>
+                    </button>
+                    <button onclick="switchTab('mybookings')" id="tab-btn-mybookings" class="nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:text-white">
+                        <i data-lucide="ticket" class="w-4 h-4"></i>
+                        <span>Jadwal Saya</span>
+                        <span id="my-bookings-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-white/20 text-white font-bold">1</span>
+                    </button>
+                </div>
+
+                <!-- Player Profile Badge -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="nav-admin-btn" onclick="navigateTo('admin')" class="hidden px-3 py-2 rounded-full bg-limepadel text-navy-950 text-xs font-extrabold whitespace-nowrap">Panel Admin</button>
+                    <button onclick="openProfileModal()" class="flex items-center gap-2.5 bg-navy-800 hover:bg-navy-700 border border-white/10 pl-2 pr-3.5 py-1.5 rounded-full transition">
+                        <div id="nav-user-avatar" class="w-7 h-7 rounded-full bg-court-500 text-navy-950 font-extrabold text-xs flex items-center justify-center">
+                            DA
+                        </div>
+                        <div class="text-left hidden sm:block">
+                            <p id="nav-user-name" class="text-xs font-bold leading-none text-white">Dimas Anggara</p>
+                            <p id="nav-user-level" class="text-[10px] text-court-400 font-medium mt-0.5">Intermediate</p>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Bottom/Sub Navigation -->
+            <div class="md:hidden grid grid-cols-3 border-t border-white/10 bg-navy-950 text-xs">
+                <button onclick="switchTab('booking')" id="mob-tab-booking" class="py-2.5 flex flex-col items-center justify-center gap-1 text-court-400 font-bold border-b-2 border-court-400">
+                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                    <span>Booking</span>
+                </button>
+                <button onclick="switchTab('openmatch')" id="mob-tab-openmatch" class="py-2.5 flex flex-col items-center justify-center gap-1 text-slate-400 font-medium">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span>Open Match</span>
+                </button>
+                <button onclick="switchTab('mybookings')" id="mob-tab-mybookings" class="py-2.5 flex flex-col items-center justify-center gap-1 text-slate-400 font-medium relative">
+                    <i data-lucide="ticket" class="w-4 h-4"></i>
+                    <span>Jadwal Saya</span>
+                    <span id="mob-bookings-badge" class="absolute top-1.5 right-6 w-4 h-4 rounded-full bg-court-500 text-navy-950 text-[10px] font-extrabold flex items-center justify-center">1</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Dashboard Content Container -->
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 flex-1">
+            
+            <!-- =============================================================== -->
+            <!-- TAB 1: BOOKING LAPANGAN (COURT RESERVATION)                     -->
+            <!-- =============================================================== -->
+            <div id="tab-content-booking" class="fade-in space-y-6">
+                <!-- Header Banner -->
+                <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-court-900 rounded-3xl p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-limepadel">Reservasi Lapangan Padel</span>
+                        <h1 class="font-display text-2xl sm:text-3xl font-extrabold mt-1" data-content="bookingTitle"></h1>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1" data-content="bookingSubtitle"></p>
+                    </div>
+                    <div id="promo-box" class="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/10 text-xs">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-limepadel shrink-0"></i>
+                        <span data-content="promoText"></span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Pilih Lokasi Klub -->
+                <div>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">1</span>
+                        Pilih Lokasi Klub Padel
+                    </h2>
+                    <div id="clubs-grid" class="grid md:grid-cols-3 gap-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Step 2 & 3: Tanggal, Durasi, Jenis Lapangan & Slot Jam -->
+                <div class="grid lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left Column: Konfigurasi Jadwal -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <!-- Pilih Tanggal & Durasi -->
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">2</span>
+                                        Pilih Tanggal & Durasi
+                                    </h3>
+                                </div>
+                                <!-- Durasi Selector -->
+                                <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                                    <button onclick="setBookingDuration(1)" id="dur-btn-1" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-900 shadow-sm transition">1 Jam</button>
+                                    <button onclick="setBookingDuration(2)" id="dur-btn-2" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">2 Jam (Hemat)</button>
+                                </div>
+                            </div>
+
+                            <!-- Date Pills -->
+                            <div id="date-pills" class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Pilih Jenis Lapangan & Slot Jam -->
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">3</span>
+                                    Pilih Lapangan & Jam Mulai
+                                </h3>
+                                <div class="flex items-center gap-3 text-xs text-slate-500">
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-court-500"></span> Tersedia</span>
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span> Terisi</span>
+                                </div>
+                            </div>
+
+                            <!-- Court Type Tabs -->
+                            <div id="court-type-tabs" class="flex flex-wrap gap-2">
+                                <!-- Rendered via JS -->
+                            </div>
+
+                            <!-- Time Slots Grid -->
+                            <div id="time-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Perlengkapan Tambahan (Add-ons) -->
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">4</span>
+                                Tambahan Perlengkapan (Opsional)
+                            </h3>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <!-- Sewa Raket -->
+                                <div class="p-4 rounded-2xl border border-slate-200 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                            <i data-lucide="swords" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-navy-900" data-content="racketName"></p>
+                                            <p class="text-xs text-slate-500"><span data-content="racketDesc"></span> • <span data-price="racket"></span>/raket</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="updateAddon('rackets', -1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 flex items-center justify-center">-</button>
+                                        <span id="addon-rackets-qty" class="w-5 text-center text-sm font-bold">0</span>
+                                        <button onclick="updateAddon('rackets', 1)" class="w-8 h-8 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-bold flex items-center justify-center">+</button>
+                                    </div>
+                                </div>
+
+                                <!-- Beli Bola -->
+                                <div class="p-4 rounded-2xl border border-slate-200 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                            <i data-lucide="circle-dot" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-navy-900" data-content="ballName"></p>
+                                            <p class="text-xs text-slate-500"><span data-content="ballDesc"></span> • <span data-price="ball"></span>/tabung</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="updateAddon('balls', -1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 flex items-center justify-center">-</button>
+                                        <span id="addon-balls-qty" class="w-5 text-center text-sm font-bold">0</span>
+                                        <button onclick="updateAddon('balls', 1)" class="w-8 h-8 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-bold flex items-center justify-center">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Sticky Booking Summary Card -->
+                    <div class="lg:col-span-4 lg:sticky lg:top-24">
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-lg space-y-5">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <h3 class="font-display font-bold text-lg text-navy-900">Ringkasan Reservasi</h3>
+                                <span class="px-2.5 py-1 rounded-full bg-court-50 text-court-700 text-xs font-bold">Instant Confirm</span>
+                            </div>
+
+                            <div id="booking-summary-details" class="space-y-3 text-sm">
+                                <!-- Rendered dynamically -->
+                            </div>
+
+                            <div class="pt-3 border-t border-dashed border-slate-200 space-y-2">
+                                <div class="flex justify-between text-xs text-slate-500">
+                                    <span>Biaya Layanan Aplikasi</span>
+                                    <span data-price="serviceFee"></span>
+                                </div>
+                                <div class="flex justify-between items-center pt-1">
+                                    <span class="font-bold text-slate-700">Total Pembayaran</span>
+                                    <span id="booking-total-price" class="font-display text-xl font-extrabold text-court-600">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <button onclick="proceedToCheckout('court')" id="btn-proceed-booking" class="w-full py-4 rounded-2xl bg-court-500 hover:bg-court-600 disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-sm shadow-lg shadow-court-500/20 transition flex items-center justify-center gap-2">
+                                <span>Lanjut ke Pembayaran</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- TAB 2: JOIN OPEN MATCH (CARI LAWAN / MABAR)                     -->
+            <!-- =============================================================== -->
+            <div id="tab-content-openmatch" class="hidden fade-in space-y-6">
+                <!-- Header & Create Match CTA -->
+                <div class="bg-navy-900 rounded-3xl p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-court-400">Komunitas Mabar Padel</span>
+                        <h1 class="font-display text-2xl sm:text-3xl font-extrabold mt-1" data-content="matchTitle"></h1>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1" data-content="matchSubtitle"></p>
+                    </div>
+                    <button onclick="openCreateMatchModal()" class="px-5 py-3 rounded-2xl bg-limepadel hover:bg-lime-300 text-navy-950 font-bold text-sm transition flex items-center justify-center gap-2 shrink-0 shadow-lg">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Buat Sesi Open Match</span>
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="flex flex-wrap items-center gap-2" id="match-level-filters">
+                        <span class="text-xs font-bold text-slate-500 mr-1">Filter Level:</span>
+                        <button onclick="filterOpenMatches('ALL')" class="match-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white transition" data-level="ALL">Semua Level</button>
+                        <button onclick="filterOpenMatches('Beginner')" class="match-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-level="Beginner">Beginner</button>
+                        <button onclick="filterOpenMatches('Intermediate')" class="match-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-level="Intermediate">Intermediate</button>
+                        <button onclick="filterOpenMatches('Advanced / Pro')" class="match-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-level="Advanced / Pro">Advanced / Pro</button>
+                    </div>
+                    <div class="text-xs text-slate-500">
+                        Menampilkan <span id="open-match-count" class="font-bold text-navy-900">4</span> sesi tersedia
+                    </div>
+                </div>
+
+                <!-- Open Matches Cards Grid -->
+                <div id="open-matches-grid" class="grid md:grid-cols-2 gap-5">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- TAB 3: JADWAL SAYA (MY BOOKINGS & QR TICKETS)                   -->
+            <!-- =============================================================== -->
+            <div id="tab-content-mybookings" class="hidden fade-in space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Jadwal & Tiket Saya</h1>
+                        <p class="text-sm text-slate-500 mt-0.5">Tunjukkan kode QR kepada resepsionis klub saat check-in di lapangan.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="switchTab('booking')" class="px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition flex items-center gap-1.5">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Booking Baru
+                        </button>
+                    </div>
+                </div>
+
+                <div id="my-bookings-list" class="grid md:grid-cols-2 gap-5">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+
+        </main>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DASHBOARD ADMIN                                                       -->
+    <!-- ===================================================================== -->
+    <section id="view-admin" class="hidden min-h-screen bg-slate-50">
+        <nav class="bg-navy-900 text-white sticky top-0 z-30 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-display font-extrabold text-lg">PadelHub <span class="text-court-400">ID</span></span>
+                    <span class="px-2 py-0.5 rounded-full bg-limepadel text-navy-950 text-[10px] font-extrabold uppercase">Admin</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="admin-name" class="hidden sm:block text-xs font-semibold text-slate-300"></span>
+                    <button onclick="logout()" class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-navy-800 hover:bg-navy-700 border border-white/10 text-xs font-bold">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 space-y-6 fade-in">
+            <div>
+                <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Dashboard Admin</h1>
+                <p class="text-sm text-slate-500 mt-0.5">Kelola semua data dan isi website.</p>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                    <p class="text-[11px] font-bold uppercase text-slate-400">Pemain Terdaftar</p>
+                    <p id="admin-stat-users" class="font-display text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                    <p class="text-[11px] font-bold uppercase text-slate-400">Reservasi Aktif</p>
+                    <p id="admin-stat-bookings" class="font-display text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                    <p class="text-[11px] font-bold uppercase text-slate-400">Pendapatan (Simulasi)</p>
+                    <p id="admin-stat-revenue" class="font-display text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                    <p class="text-[11px] font-bold uppercase text-slate-400">Open Match</p>
+                    <p id="admin-stat-matches" class="font-display text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">0</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="navigateTo('dashboard')" class="px-4 py-2.5 rounded-xl bg-court-500 text-white text-xs font-bold">Pakai Sebagai Pemain</button>
+                <button onclick="navigateTo('landing')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-navy-900 text-xs font-bold">Lihat Beranda</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button data-act="tab" data-id="bookings" data-tab="bookings" class="admin-tab-btn">Reservasi</button>
+                <button data-act="tab" data-id="matches" data-tab="matches" class="admin-tab-btn">Open Match</button>
+                <button data-act="tab" data-id="users" data-tab="users" class="admin-tab-btn">Pengguna</button>
+                <button data-act="tab" data-id="clubs" data-tab="clubs" class="admin-tab-btn">Klub & Lapangan</button>
+                <button data-act="tab" data-id="schedule" data-tab="schedule" class="admin-tab-btn">Jam & Harga</button>
+                <button data-act="tab" data-id="payments" data-tab="payments" class="admin-tab-btn">Pembayaran</button>
+                <button data-act="tab" data-id="content" data-tab="content" class="admin-tab-btn">Konten Website</button>
+                <button data-act="tab" data-id="data" data-tab="data" class="admin-tab-btn">Data & Backup</button>
+            </div>
+            <div id="admin-panel" class="space-y-4"></div>
+        </main>
+    </section>
+
+    <!-- Form admin (isi dibuat oleh admin.js) -->
+    <div id="modal-admin" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-40 bg-navy-950/70 overflow-y-auto p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <form id="admin-form" class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl" novalidate>
+                <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between gap-3">
+                    <h3 id="admin-form-title" class="font-display font-bold text-lg"></h3>
+                    <button type="button" onclick="closeAdminForm()" aria-label="Tutup" class="text-2xl leading-none text-slate-300 hover:text-white">&times;</button>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div id="admin-form-fields" class="space-y-4"></div>
+                    <p id="admin-form-error" role="alert" class="hidden px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></p>
+                    <div class="flex gap-2 justify-end">
+                        <button type="button" onclick="closeAdminForm()" class="px-5 py-3 rounded-xl bg-slate-100 text-navy-900 text-sm font-bold">Batal</button>
+                        <button type="submit" id="admin-form-submit" class="px-6 py-3 rounded-xl bg-court-500 hover:bg-court-600 disabled:opacity-60 text-white text-sm font-bold">Simpan</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. MODAL CHECKOUT & SIMULASI PEMBAYARAN                               -->
+    <!-- ===================================================================== -->
+    <div id="modal-checkout" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl pop-in my-auto">
+            <!-- Modal Header -->
+            <div class="bg-navy-900 text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-court-500/20 text-court-400 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg leading-tight">Checkout & Pembayaran</h3>
+                        <p class="text-xs text-slate-400">Selesaikan pembayaran untuk mengamankan slotmu</p>
+                    </div>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Step A: Payment Method & Order Summary -->
+            <div id="checkout-step-form" class="p-6 space-y-5">
+                <!-- Order Summary Box -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span id="checkout-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-court-100 text-court-700">Court Reservation</span>
+                        <span id="checkout-order-id" class="text-xs font-mono text-slate-400">#PDL-8821</span>
+                    </div>
+                    <h4 id="checkout-title" class="font-bold text-base text-navy-900">Kemang Padel Club — Court 1</h4>
+                    <p id="checkout-subtitle" class="text-xs text-slate-600">Selasa, 17 Nov 2026 • 19:00 - 21:00 (2 Jam)</p>
+                    <div id="checkout-breakdown" class="pt-2 border-t border-slate-200 text-xs space-y-1 text-slate-600">
+                        <!-- Breakdown lines -->
+                    </div>
+                    <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
+                        <span class="font-bold text-sm text-navy-900">Total Tagihan</span>
+                        <span id="checkout-total" class="font-display text-xl font-extrabold text-court-600">Rp 505.000</span>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Pilih Metode Pembayaran</label>
+                    <div id="payment-options" class="space-y-2.5"></div>
+                </div>
+
+                <button onclick="simulatePaymentProcess()" class="w-full py-4 rounded-2xl bg-court-500 hover:bg-court-600 text-white font-bold text-sm shadow-lg shadow-court-500/25 transition flex items-center justify-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>Bayar Sekarang & Terbitkan Tiket</span>
+                </button>
+            </div>
+
+            <!-- Step B: Processing Animation -->
+            <div id="checkout-step-processing" class="hidden p-10 text-center space-y-4">
+                <div class="w-16 h-16 rounded-full border-4 border-slate-100 border-t-court-500 animate-spin mx-auto"></div>
+                <h4 class="font-display font-bold text-lg text-navy-900">Memverifikasi Pembayaran...</h4>
+                <p class="text-xs text-slate-500 max-w-xs mx-auto">Mohon tunggu sebentar, sistem sedang mengonfirmasi slot lapanganmu secara real-time.</p>
+            </div>
+
+            <!-- Step C: Success Animation -->
+            <div id="checkout-step-success" class="hidden p-8 text-center space-y-5 pop-in">
+                <div class="w-20 h-20 rounded-full bg-court-100 text-court-600 flex items-center justify-center mx-auto shadow-inner">
+                    <i data-lucide="check-circle-2" class="w-12 h-12"></i>
+                </div>
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-court-50 text-court-700 text-xs font-bold">Pembayaran Berhasil!</span>
+                    <h4 class="font-display font-extrabold text-2xl text-navy-900 mt-2">Slot Lapangan Terkunci!</h4>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">E-Ticket & QR Code telah ditambahkan ke halaman <strong>Jadwal Saya</strong>.</p>
+                </div>
+                <button onclick="finishCheckoutAndViewTicket()" class="w-full py-3.5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                    <i data-lucide="ticket" class="w-4 h-4 text-limepadel"></i>
+                    <span>Lihat Tiket QR di Jadwal Saya</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. MODAL BUAT SESI OPEN MATCH BARU                                    -->
+    <!-- ===================================================================== -->
+    <div id="modal-create-match" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl pop-in">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg">Buat Sesi Open Match</h3>
+                <button onclick="closeCreateMatchModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleCreateMatchSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Klub / Lokasi Lapangan</label>
+                    <select id="new-match-club" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-court-500"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Waktu Main</label>
+                        <input type="text" id="new-match-time" required value="Besok, 20:00 - 22:00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-court-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Target Level</label>
+                        <select id="new-match-level" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:border-court-500">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate" selected>Intermediate</option>
+                            <option value="Advanced / Pro">Advanced / Pro</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Biaya Patungan per Orang (Rp)</label>
+                    <input type="number" id="new-match-fee" required value="130000" step="5000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold outline-none focus:border-court-500">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-court-500 hover:bg-court-600 text-white font-bold text-sm shadow-lg transition">
+                    Publikasikan Open Match
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6. MODAL PROFIL PEMAIN                                                -->
+    <!-- ===================================================================== -->
+    <div id="modal-profile" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl pop-in">
+            <div class="bg-navy-900 text-white p-6 text-center relative">
+                <button onclick="closeProfileModal()" class="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div id="modal-prof-avatar" class="w-16 h-16 rounded-2xl bg-court-500 text-navy-950 font-display font-extrabold text-2xl flex items-center justify-center mx-auto shadow-lg">
+                    DA
+                </div>
+                <h3 id="modal-prof-name" class="font-display font-bold text-xl mt-3">Dimas Anggara</h3>
+                <p id="modal-prof-contact" class="text-xs text-slate-400 mt-0.5">0812-3456-7890</p>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                        <p class="text-[11px] text-slate-400 uppercase font-bold">Level Pemain</p>
+                        <p id="modal-prof-level" class="text-sm font-bold text-court-600 mt-0.5">Intermediate</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                        <p class="text-[11px] text-slate-400 uppercase font-bold">Preferensi Tangan</p>
+                        <p id="modal-prof-hand" class="text-sm font-bold text-navy-900 mt-0.5">Tangan Kanan</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-center">
+                    <p class="text-[11px] text-slate-400 uppercase font-bold">Posisi Lapangan Favorit</p>
+                    <p id="modal-prof-side" class="text-sm font-bold text-navy-900 mt-0.5">Left Side (Revés)</p>
+                </div>
+                <div class="pt-2 flex flex-col gap-2">
+                    <button onclick="closeProfileModal(); navigateTo('register');" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold text-xs transition">
+                        Edit Profil Pemain
+                    </button>
+                    <button onclick="logout()" class="w-full py-2.5 rounded-xl text-rose-600 hover:bg-rose-50 font-semibold text-xs transition">
+                        Keluar (Logout)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT SIMULATION ENGINE                                          -->
+    <!-- ===================================================================== -->
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
