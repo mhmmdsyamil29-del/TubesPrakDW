@@ -1,5 +1,5 @@
 // --- 1. INITIAL MOCK DATA & STATE ---
-// Pengaturan awal website. Setelah database dibuat, ubah lewat Panel Admin.
+// Pengaturan awal website PadelHub.
 const DEFAULT_SETTINGS = {
     clubs: [
         {
@@ -181,7 +181,7 @@ let state = {
     pendingCheckout: null
 };
 
-// Jaga pilihan tetap valid jika admin mengubah klub, lapangan, atau jam
+// Jaga pilihan tetap valid jika pengaturan klub, lapangan, atau jam berubah
 function ensureValidSelection() {
     const clubs = db.settings.clubs;
     const club = clubs.find(c => c.id === state.booking.clubId) || clubs[0];
@@ -199,7 +199,7 @@ function formatTimeRange(start, duration) {
     return `${start} - ${endHour}:${minute} WIB`;
 }
 
-// Isi teks, harga, dan kartu beranda sesuai pengaturan admin
+// Isi teks, harga, dan kartu beranda sesuai pengaturan website
 function applySiteContent() {
     const { content, prices } = db.settings;
     document.querySelectorAll('[data-content]').forEach(el => {
@@ -311,7 +311,7 @@ function showToast(message, type = 'success') {
 // --- 3. NAVIGATION & ONBOARDING ---
 function navigateTo(viewName) {
     const view = resolveView(viewName);
-    ['landing', 'login', 'register', 'dashboard', 'admin'].forEach(v => {
+    ['landing', 'login', 'register', 'dashboard'].forEach(v => {
         document.getElementById(`view-${v}`).classList.add('hidden');
     });
     document.getElementById(`view-${view}`).classList.remove('hidden');
@@ -326,7 +326,6 @@ function navigateTo(viewName) {
         updateUserUI();
         renderAllDashboard();
     }
-    if (view === 'admin') renderAdmin();
     if (db) applySiteContent();
     lucide.createIcons();
 }
@@ -335,8 +334,6 @@ function navigateTo(viewName) {
 function resetUiState() {
     state.booking = { ...DEFAULT_BOOKING };
     state.pendingCheckout = null;
-    adminTab = 'bookings';
-    closeAdminForm();
     ['modal-checkout', 'modal-create-match', 'modal-profile'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
     });
@@ -364,7 +361,6 @@ function updateUserUI() {
     document.getElementById('modal-prof-level').textContent = state.user.level;
     document.getElementById('modal-prof-hand').textContent = state.user.hand;
     document.getElementById('modal-prof-side').textContent = state.user.side;
-    document.getElementById('nav-admin-btn').classList.toggle('hidden', state.user.role !== 'admin');
 }
 
 function switchTab(tabName) {

@@ -8,7 +8,6 @@ const SESSION_KEY = 'padelhub_session_v1';
 
 // Akun demo. Hapus atau ganti sebelum dipakai di luar demo.
 const DEMO_ACCOUNTS = {
-    admin: { loginId: 'admin@padelhub.id', password: 'Admin123!' },
     user: { loginId: 'dimas@padelhub.id', password: 'User123!' }
 };
 
@@ -33,6 +32,8 @@ function storageRemove(key) {
 
 // Lengkapi data dari versi sebelumnya tanpa menghapus akun dan booking
 function upgradeDb(data) {
+    // Versi pemain saja: hapus akun admin lama dari penyimpanan lokal.
+    data.users = data.users.filter(u => u.role !== 'admin');
     const defaults = structuredClone(DEFAULT_SETTINGS);
     const saved = data.settings || {};
     data.settings = {
@@ -127,10 +128,6 @@ async function initDatabase() {
         return;
     }
 
-    const admin = await createUser({
-        id: 'u-admin', role: 'admin', name: 'Admin PadelHub',
-        contact: DEMO_ACCOUNTS.admin.loginId, password: DEMO_ACCOUNTS.admin.password
-    });
     const demo = await createUser({
         id: 'u-demo', role: 'user', name: 'Dimas Anggara',
         contact: DEMO_ACCOUNTS.user.loginId, password: DEMO_ACCOUNTS.user.password,
@@ -139,7 +136,7 @@ async function initDatabase() {
 
     db = {
         settings: structuredClone(DEFAULT_SETTINGS),
-        users: [admin, demo],
+        users: [demo],
         openMatches: structuredClone(SEED_OPEN_MATCHES),
         bookings: structuredClone(SEED_BOOKINGS)
     };
@@ -153,7 +150,7 @@ function getSessionUser() {
 }
 
 function homeViewFor(user) {
-    return user.role === 'admin' ? 'admin' : 'dashboard';
+    return 'dashboard';
 }
 
 function startSession(user) {
@@ -176,8 +173,8 @@ function resolveView(viewName) {
     state.user = db ? getSessionUser() : null;
     const user = state.user;
 
-    if ((viewName === 'dashboard' || viewName === 'admin') && !user) return 'login';
-    if (viewName === 'admin' && user.role !== 'admin') return 'dashboard';
+    if (viewName === 'dashboard' && !user) return 'login';
+    if (viewName === 'admin') return user ? 'dashboard' : 'login';
     if (viewName === 'login' && user) return homeViewFor(user);
     return viewName;
 }
@@ -204,7 +201,7 @@ async function handleLoginSubmit(e) {
         if (!matches) {
             showFormError('login-error', 'Email/No. WhatsApp atau password salah.');
         } else if (!user.active) {
-            showFormError('login-error', 'Akun ini dinonaktifkan. Hubungi admin.');
+            showFormError('login-error', 'Akun ini dinonaktifkan. Hubungi pengelola PadelHub.');
         } else {
             startSession(user);
             showToast(`Selamat datang, ${user.name}!`);
@@ -346,7 +343,6 @@ window.addEventListener('storage', e => {
     db = readDb() || db;
     const current = document.querySelector('section[id^="view-"]:not(.hidden)').id.replace('view-', '');
     const previousId = state.user ? state.user.id : null;
-    closeAdminForm();
     const user = getSessionUser();
     if ((user ? user.id : null) !== previousId) {
         resetUiState();
@@ -355,7 +351,6 @@ window.addEventListener('storage', e => {
     } else {
         state.user = user;
         if (current === 'dashboard') renderAllDashboard();
-        if (current === 'admin') navigateTo('admin');
         applySiteContent();
         lucide.createIcons();
     }
