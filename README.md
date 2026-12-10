@@ -74,3 +74,7 @@ Perintah tersebut menghapus seluruh data PadelHub di browser tersebut.
 - Pembayaran dan refund hanya simulasi.
 - Ketersediaan jam belum disinkronkan antarperangkat dan belum mencegah semua kemungkinan booking ganda.
 - Sebelum digunakan sungguhan, pindahkan autentikasi, penyimpanan, dan validasi booking ke backend serta integrasikan payment gateway.
+
+## Link Figma
+
+https://www.figma.com/design/p4R8Z9CN8gKpfmNoCmGabu/PadelHub?node-id=0-1&t=YlHCt893NtEcMAtb-0
